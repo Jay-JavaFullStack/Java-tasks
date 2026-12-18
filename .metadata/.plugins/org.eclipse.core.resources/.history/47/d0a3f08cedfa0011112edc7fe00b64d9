@@ -1,0 +1,141 @@
+package food;
+
+import java.util.Scanner;
+
+public class Food_Court {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        int grandTotal = 0;
+        String allItemsSummary = "";
+        String continueOrder = "y";
+
+        System.out.println("===================== Welcome TO FoodCourt =========================");
+
+        // Loop jab tak user 'n' ya 'N' na dabaye tab tak chalega
+        do {
+            System.out.println("\n1.Pizza\t\t- 500\n2.Burger\t- 250\n3.Sandwich\t- 300\n4.Hotdog\t- 350");
+            System.out.print("What do you want to buy? ");
+
+            String choice = sc.next();
+            String itemName = "";
+            int price = 0;
+            boolean validItem = true;
+
+            // 1. Item aur price select karein
+            switch (choice) {
+                case "Pizza":
+                case "pizza":
+                case "1":
+                    itemName = "Pizza";
+                    price = 500;
+                    break;
+
+                case "Burger":
+                case "burger":
+                case "2":
+                    itemName = "Burger";
+                    price = 250;
+                    break;
+
+                case "Sandwich":
+                case "sandwich":
+                case "3":
+                    itemName = "Sandwich";
+                    price = 300;
+                    break;
+
+                case "Hotdog":
+                case "hotdog":
+                case "4":
+                    itemName = "Hotdog";
+                    price = 350;
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Please select a valid item.");
+                    validItem = false;
+            }
+
+            // 2. Agar item sahi chuna hai toh quantity aur gift puchein
+            if (validItem) {
+                System.out.println("You Selected " + itemName);
+                System.out.print("Select " + itemName + " Quantity: ");
+                int quantity = sc.nextInt();
+
+                if (quantity <= 0) {
+                    System.out.println("Invalid quantity.");
+                } else {
+                    int itemTotal = quantity * price;
+                    grandTotal += itemTotal; // Grand total mein add karein
+
+                    String gift = "None";
+                    int giftCount = 0;
+
+                    // Even quantity (2, 4, 6, 8...) par free gift
+                    if (quantity % 2 == 0) {
+                        giftCount = quantity / 2;
+
+                        System.out.println("\nChoose your Free Gift:");
+                        System.out.println("1. Cold Drink\n2. French Fries\n3. Ice Cream");
+                        System.out.print("Enter gift choice: ");
+                        String giftChoice = sc.next();
+
+                        switch (giftChoice) {
+                            case "1":
+                            case "ColdDrink":
+                            case "colddrink":
+                                gift = "Cold Drink";
+                                break;
+                            case "2":
+                            case "Fries":
+                            case "fries":
+                                gift = "French Fries";
+                                break;
+                            case "3":
+                            case "IceCream":
+                            case "icecream":
+                                gift = "Ice Cream";
+                                break;
+                            default:
+                                gift = "French Fries";
+                                System.out.println("Invalid gift choice, adding French Fries by default.");
+                        }
+
+                        System.out.println("Congrats! You get " + giftCount + " free " + gift);
+                        allItemsSummary += itemName + " x " + quantity + " (Rs. " + itemTotal + ") + Free Gift: " + giftCount + " " + gift + "\n";
+                    } else {
+                        allItemsSummary += itemName + " x " + quantity + " (Rs. " + itemTotal + ")\n";
+                    }
+                }
+            }
+
+            // 3. User se puchein ki aur order karna hai ya nahi (sirf y/n accept karega)
+            while (true) {
+                System.out.print("\nDo you want to order more? (y/n): ");
+                continueOrder = sc.next().trim().toLowerCase();
+
+                if (continueOrder.equals("y") || continueOrder.equals("n")) {
+                    break; // Agar y ya n dabaya toh inner loop se bahar aayein
+                } else {
+                    System.out.println("Invalid input! Please press only 'y' or 'n'.");
+                }
+            }
+
+        } while (continueOrder.equals("y")); // 'y' dabane par loop repeat hoga, 'n' par khatam
+
+        // 4. Loop khatam hone par Final Grand Bill dikhayein
+        System.out.println("\n================ FINAL ORDER BILL ================");
+        if (allItemsSummary.isEmpty()) {
+            System.out.println("No items ordered.");
+        } else {
+            System.out.print(allItemsSummary);
+            System.out.println("--------------------------------------------------");
+            System.out.println("Grand Total\t: Rs. " + grandTotal);
+        }
+        System.out.println("Thank you for visiting FoodCourt!");
+        System.out.println("==================================================");
+
+        sc.close();
+    }
+}

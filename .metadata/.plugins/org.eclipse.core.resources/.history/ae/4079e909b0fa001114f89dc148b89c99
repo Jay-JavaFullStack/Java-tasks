@@ -1,0 +1,59 @@
+package food;
+
+import java.util.Scanner;
+
+public class Menu_Food {
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("===================== Welcome TO FoodCourt =========================");
+		System.out.println("1.Pizza\t\t- 500\n2.Burger\t\t- 250\n3.Sandwich\t- 300\n4.Hotdog\t\t- 350");
+		System.out.println("What do you want to buy?");
+		
+		
+		String choice = sc.next();
+		switch(choice) {
+		case "Pizza":
+		case "pizza":
+		case "1":
+			System.out.println("You Select Pizza");
+			System.out.println("Select Pizza Quantity");
+			int pizzaqty = sc.nextInt();
+			int pizzatot = pizzaqty * 500;
+			System.out.println("Add (" +pizzaqty+") Pizza = "+ pizzatot );
+			
+			int pizzagift = pizzaqty / 2;
+			if(pizzaqty % 2 == 0) {
+				System.out.println("Congratulations! You Get Free French Fries(400Gm) = "+ pizzagift);
+			}
+			
+		case "Burger":
+		case "burger":
+		case "2":
+			System.out.println("You Select Burger");
+			System.out.println("Select Burger Quantity");
+			int burgerqty = sc.nextInt();
+			int burgertot = burgerqty * 250;
+			System.out.println("Add (" +burgerqty+") Pizza = "+ burgertot );
+			
+			int burgergift = burgerqty / 2;
+			if(burgerqty % 3 == 0) {
+				System.out.println("Congratulations! You Get Free French Fries(600Gm) = "+ burgergift);
+			}
+			
+		case "Sandwich":
+		case "sandwich":
+		case "3":
+			System.out.println("You Select Sandwich");
+			System.out.println("Select Sandwich Quantity");
+			int sandwichqty = sc.nextInt();
+			int sandwichtot = sandwichqty * 250;
+			System.out.println("Add (" +sandwichqty+") Pizza = "+ sandwichtot );
+			
+			int sandwichgift = sandwichqty / 2;
+			if(sandwichqty % 3 == 0) {
+				System.out.println("Congratulations! You Get Free French Fries(600Gm) = "+ sandwichgift);
+			}
+		}
+	}
+}

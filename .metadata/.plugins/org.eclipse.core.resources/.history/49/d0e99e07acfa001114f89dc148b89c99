@@ -1,0 +1,20 @@
+package food;
+
+import java.util.Scanner;
+
+public class Menu_Food {
+	public static void main(String[] args) {
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("===================== Welcome TO FoodCourt =========================");
+		System.out.println("1.Pizza\t\t- 500\n2.Burger\t\t- 250\n3.Sandwich\t- 300\n4.Hotdog\t\t- 350");
+		System.out.println("What do you want to buy?");
+		
+		String choice = sc.next();
+		switch(choice) {
+		case "Pizza":
+			System.out.println("You Select Pizza");
+			System.out.println("Select Pizza Quantity");
+		}
+	}
+}

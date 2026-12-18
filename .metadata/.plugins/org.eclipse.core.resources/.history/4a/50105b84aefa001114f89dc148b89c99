@@ -1,0 +1,114 @@
+package food;
+
+import java.util.Scanner;
+
+public class Menu_Food {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("===================== Welcome TO FoodCourt =========================");
+        System.out.println("1.Pizza\t\t- 500\n2.Burger\t- 250\n3.Sandwich\t- 300\n4.Hotdog\t- 350");
+        System.out.print("What do you want to buy? ");
+
+        String choice = sc.next();
+        
+        String itemName = "";
+        int price = 0;
+
+        // 1. Item aur price select karein
+        switch (choice) {
+            case "Pizza":
+            case "pizza":
+            case "1":
+                itemName = "Pizza";
+                price = 500;
+                break;
+
+            case "Burger":
+            case "burger":
+            case "2":
+                itemName = "Burger";
+                price = 250;
+                break;
+
+            case "Sandwich":
+            case "sandwich":
+            case "3":
+                itemName = "Sandwich";
+                price = 300;
+                break;
+
+            case "Hotdog":
+            case "hotdog":
+            case "4":
+                itemName = "Hotdog";
+                price = 350;
+                break;
+
+            default:
+                System.out.println("Invalid choice! Please select a valid item.");
+                sc.close();
+                return;
+        }
+
+        // 2. Quantity aur Free Gift logic
+        System.out.println("You Selected " + itemName);
+        System.out.print("Select " + itemName + " Quantity: ");
+        int quantity = sc.nextInt();
+
+        if (quantity <= 0) {
+            System.out.println("Invalid quantity.");
+        } else {
+            int total = quantity * price;
+            String gift = "None";
+            int giftCount = 0;
+
+            // Even quantity (2, 4, 6, 8...) par har 2 item ke badle 1 gift
+            if (quantity % 2 == 0) {
+                giftCount = quantity / 2; // 2 par 1, 4 par 2, 6 par 3...
+
+                System.out.println("\nChoose your Free Gift:");
+                System.out.println("1. Cold Drink\n2. French Fries\n3. Ice Cream");
+                System.out.print("Enter gift choice: ");
+                String giftChoice = sc.next();
+
+                switch (giftChoice) {
+                    case "1":
+                    case "ColdDrink":
+                    case "colddrink":
+                        gift = "Cold Drink";
+                        break;
+                    case "2":
+                    case "Fries":
+                    case "fries":
+                        gift = "French Fries";
+                        break;
+                    case "3":
+                    case "IceCream":
+                    case "icecream":
+                        gift = "Ice Cream";
+                        break;
+                    default:
+                        gift = "French Fries";
+                        System.out.println("Invalid gift choice, adding French Fries by default.");
+                }
+
+                // Exact message jo aapko chahiye
+                System.out.println("Congrats! You get " + giftCount + " free " + gift);
+            }
+
+            // 3. Final Bill Summary
+            System.out.println("\n================ ORDER SUMMARY ================");
+            System.out.println("Item\t\t: " + itemName + " x " + quantity);
+            if (giftCount > 0) {
+                System.out.println("Free Gift\t: " + giftCount + " " + gift);
+            } else {
+                System.out.println("Free Gift\t: None");
+            }
+            System.out.println("Total Bill\t: Rs. " + total);
+            System.out.println("===============================================");
+        }
+
+        sc.close();
+    }
+}

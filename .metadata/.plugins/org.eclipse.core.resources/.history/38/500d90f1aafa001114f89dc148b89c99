@@ -1,0 +1,15 @@
+package food;
+
+import java.util.Scanner;
+
+public class Menu_Food {
+	public static void main(String[] args) {
+		int choice = 0;
+		string FoodOrder;
+		
+		Scanner sc = new Scanner(System.in);
+		
+		System.out.println("===================== Welcome TO FoodCourt =========================");
+		System.out.println("1.Pizza\t- 500\n2.Burger\t- 250\n3.Sandwich\t- 300\n4.Hotdog\t- 350");
+	}
+}
